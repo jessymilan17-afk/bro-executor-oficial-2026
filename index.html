@@ -1,1 +1,156 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRO EXECUTOR</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ padding:25px;background:linear-gradient(120deg,#260000,#111,#5b1600);
+ border-bottom:2px solid #ff4b00;
+}
+h1{color:#ff5a18;font-size:35px;text-shadow:0 0 15px red}
+h2{color:#ff702d}
+button{
+ background:#ed4211;color:white;border:0;
+ border-radius:10px;padding:13px 20px;
+ font-weight:bold;margin:7px;cursor:pointer;
+}
+button:hover{background:#ff762b}
+input{
+ padding:13px;border-radius:9px;border:1px solid #ff5722;
+ background:#171717;color:white;width:80%;
+}
+.panel{
+ background:#171717;border:1px solid #69230d;
+ border-radius:15px;padding:18px;margin:15px auto;
+ max-width:650px;
+}
+.hidden{display:none}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;max-width:650px;margin:auto;padding:10px;
+}
+.game{
+ background:#191919;border:1px solid #8c3012;
+ border-radius:12px;padding:15px;
+}
+.fire{font-size:60px;animation:flame .5s infinite alternate}
+@keyframes flame{to{transform:scale(1.2);text-shadow:0 0 30px red}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🔥 BRO EXECUTOR 🔥</h1>
+<p>EL PODER ESTÁ EN TUS MANOS</p>
+</header>
+
+<div id="login" class="panel">
+<h2>🔐 ACCESO BRO</h2>
+<p>Introduce la contraseña secreta</p>
+<input id="password" type="password" placeholder="Contraseña">
+<br>
+<button onclick="enter()">ENTRAR</button>
+<p id="error"></p>
+</div>
+
+<main id="home" class="hidden">
+<div class="panel">
+<h2>BIENVENIDO, BRO 😎</h2>
+<p>🎟️ Tickets: <span id="tickets">0</span></p>
+<p>🏅 Medallas: <span id="medals">0</span></p>
+</div>
+
+<div class="panel">
+<h2>🎮 LOS 15 MINIJUEGOS</h2>
+<div class="games" id="games"></div>
+</div>
+
+<div class="panel">
+<h2>⚔️ ZONA DE BATALLAS</h2>
+<p>¡Elige a tu contrincante!</p>
+<button onclick="battle('Meta AI')">META AI</button>
+<button onclick="battle('Siri')">SIRI</button>
+<div id="battleArea"></div>
+</div>
+
+<div class="panel">
+<h2>🏪 TIENDA BRO</h2>
+<p>🔥 Gafas de fuego BROW</p>
+<p>🛡️ Escudo CODE69BROEXECUTOR</p>
+<p>👽 ALIENTODEALIEN</p>
+<p>✨ Aura serpsnake190</p>
+</div>
+
+<div class="panel">
+<h2>🚀 BRO EXECUTOR</h2>
+<p>¡Nuestra aventura apenas comienza!</p>
+</div>
+</main>
+
+<script>
+const games=[
+"🏃 Carrera BRO","🧠 Desafío mental",
+"🐉 Dragones","⚡ Velocidad eléctrica",
+"👾 Invasión alienígena","🏆 Supervivencia",
+"🔥 Mundo de fuego","🤖 Batalla de robots",
+"💎 Cazador de tesoros","🌌 Aventura espacial",
+"🎯 Desafío de puntería","🧩 Rompecabezas",
+"🐍 Serpiente","⚔️ Arena de héroes",
+"👑 Rey del BRO"
+];
+
+function enter(){
+ if(document.getElementById("password").value==="follow Roblox"){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ }else{
+ document.getElementById("error").textContent="❌ Contraseña incorrecta, BRO";
+ }
+}
+
+let tickets=0,medals=0;
+
+games.forEach((game,i)=>{
+ let card=document.createElement("div");
+ card.className="game";
+ card.innerHTML="<h3>"+game+"</h3><button onclick='play("+i+")'>JUGAR</button>";
+ document.getElementById("games").appendChild(card);
+});
+
+function play(i){
+ tickets+=100;
+ document.getElementById("tickets").textContent=tickets;
+ document.getElementById("battleArea").innerHTML=
+ "<h3>🎮 "+games[i]+"</h3><p>¡Completaste el desafío, BRO!</p>";
+}
+
+function battle(enemy){
+ document.getElementById("battleArea").innerHTML=
+ "<h2>⚔️ BATALLA CONTRA "+enemy+"</h2>"+
+ "<div class='fire'>🍞🔥</div>"+
+ "<h2>¡PAN FURIOSO!</h2>"+
+ "<p>¡SU FUEGO AUMENTA CON SU FURIA!</p>"+
+ "<button onclick='win()'>¡ATACAR!</button>";
+}
+
+function win(){
+ tickets+=62802002;
+ medals++;
+ document.getElementById("tickets").textContent=tickets;
+ document.getElementById("medals").textContent=medals;
+ document.getElementById("battleArea").innerHTML=
+ "<h1>🏆 ¡VICTORIA BRO!</h1>"+
+ "<p>+62802002 TICKETS</p><p>🥇 ¡MEDALLA GANADA!</p>";
+}
+</script>
+</body>
+</html>
