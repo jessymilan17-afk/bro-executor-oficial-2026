@@ -1,4 +1,32 @@
 <div class="game">
+<div class="game" id="panFurioso">
+  <h2>🔥 CREADOR DE PAN FURIOSO</h2>
+  <p>Elige el nivel de furia para la batalla:</p>
+
+  <button onclick="cambiarFuria('NORMAL')">🍞 NORMAL</button>
+  <button onclick="cambiarFuria('ENOJADO')">🔥 ENOJADO</button>
+  <button onclick="cambiarFuria('ULTRA FURIOSO')">💀 ULTRA FURIOSO</button>
+
+  <h2 id="nivelPan">🍞 NORMAL</h2>
+  <p id="fuegoPan">🔥 Fuego: 1</p>
+  <p id="mensajePan">Pan está tranquilo.</p>
+</div>
+
+<script>
+function cambiarFuria(nivel) {
+  let fuego = 1;
+  if (nivel === 'ENOJADO') fuego = 5;
+  if (nivel === 'ULTRA FURIOSO') fuego = 10;
+
+  document.getElementById('nivelPan').textContent = nivel;
+  document.getElementById('fuegoPan').textContent = '🔥 Fuego: ' + fuego;
+  document.getElementById('mensajePan').textContent =
+    nivel === 'NORMAL' ? 'Pan está tranquilo.' :
+    nivel === 'ENOJADO' ? '¡Pan empieza a arder!' :
+    '💀 ¡PAN ESTÁ ULTRA FURIOSO!';
+}
+</script>
+
 <h2>🎮 ROBLOX</h2>
 <p>¡Entra al universo de Roblox!</p>
 <button onclick="window.open('https://www.roblox.com/', '_blank')">
